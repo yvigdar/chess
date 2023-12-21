@@ -21,7 +21,14 @@ public:
 	/* *This function turns the board into a string for the front-end*/
 	string boardToString() const;
 
-	/* *String to board */
+
+	/*This function deallocates and resets the whole board*/
+	void deallocateBoard();
+
+
+	/* *Takes a string and modifies the board accordingly
+	* @param str the string you want to convert to a board*/
+	void stringToBoard(string str);
 
 	/* *This function moves a piece from a coord to another coord
 	* @param fromCoord: the intial place of your coord

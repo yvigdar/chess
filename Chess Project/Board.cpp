@@ -1,4 +1,10 @@
 #include "Board.h"
+#include "Bishop.h"
+#include "King.h"
+#include "Knight.h"
+#include "Pawn.h"
+#include "Queen.h"
+#include "Rook.h"
 
 Board::Board()
 {
@@ -8,22 +14,7 @@ Board::Board()
 
 Board::~Board()
 {
-	int i = 0;
-	int j = 0;
-
-	// loop through the board
-	for (i = 0; i < CHESSBOARD_SIZE; i++)
-	{
-		for (j = 0; j < CHESSBOARD_SIZE; i++)
-		{
-			// check if the square isnt empty
-			if (!isEmpty(Coord(i, j)))
-			{
-				// deallocate the memory
-				delete getPieceUsingCoord(Coord(i, j));
-			}
-		}
-	}
+	deallocateBoard();
 }
 
 string Board::boardToString() const
@@ -36,7 +27,7 @@ string Board::boardToString() const
 	// loop through the board
 	for (i = 0; i < CHESSBOARD_SIZE; i++)
 	{
-		for (j = 0; j < CHESSBOARD_SIZE; i++)
+		for (j = 0; j < CHESSBOARD_SIZE; j++)
 		{
 			current = getPieceUsingCoord(Coord(i, j));
 			result += current->getType()[0]; // first letter of the type
@@ -47,6 +38,72 @@ string Board::boardToString() const
 	}
 
 	return result;
+}
+
+void Board::deallocateBoard()
+{
+	int i = 0;
+	int j = 0;
+
+	// loop through the board
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; j++)
+		{
+			// check if the square isnt empty
+			if (!isEmpty(Coord(i, j)))
+			{
+				// deallocate the memory
+				delete getPieceUsingCoord(Coord(i, j));
+			}
+		}
+	}
+}
+
+void Board::stringToBoard(string str)
+{
+	int i = 0;
+	int j = 0;
+	bool color = false;
+	string letter = "";
+	// loop through the board
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; j++)
+		{
+			// if the current char doesnt exist(string has ended)
+			if (!str[i + j])
+			{
+				return; // stop the loop
+			}
+			
+			color = !islower(str[i + j]);
+			letter = str[i + j];
+			// otherwise find the type
+			// and make sure its white or black depending on the case
+			switch (tolower(str[i + j]))
+			{
+			case 'r':
+				board[j][i] = new Rook(color, letter);
+				break;
+			case 'n':
+				board[j][i] = new Knight(color, letter);
+				break;
+			case 'b':
+				board[j][i] = new Bishop(color, letter);
+				break;
+			case 'p':
+				board[j][i] = new Pawn(color, letter);
+				break;
+			case 'q':
+				board[j][i] = new Queen(color, letter);
+				break;
+			case 'k':
+				board[j][i] = new King(color, letter);
+				break;
+			}
+		}
+	}
 }
 
 string Board::coordToString(Coord coord)
@@ -95,7 +152,7 @@ void Board::initializeBoard()
 	// loop through the board
 	for (i = 0; i < CHESSBOARD_SIZE; i++)
 	{
-		for (j = 0; j < CHESSBOARD_SIZE; i++)
+		for (j = 0; j < CHESSBOARD_SIZE; j++)
 		{
 			board[i][j] = nullptr;
 		}

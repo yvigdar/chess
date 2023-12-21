@@ -4,6 +4,7 @@
 
 class King : public Piece
 {
+public:
 	// basic constructor
 	King(bool _color, string _type) : Piece(_color, _type) {};
 
