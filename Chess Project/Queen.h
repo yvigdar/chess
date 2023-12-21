@@ -1,10 +1,8 @@
 #pragma once
 #include "Piece.h"
-#include "Rook.h"
-#include "Bishop.h"
 
 
-class Queen : public Rook, Bishop
+class Queen : public Piece
 {
 public:
 	/* *This function calculates what are the available options for the selected piece to go.

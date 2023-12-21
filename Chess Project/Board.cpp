@@ -28,6 +28,8 @@ string Board::boardToString() const
 		}
 		result += "\n";
 	}
+
+	return result;
 }
 
 string Board::coordToString(Coord coord)
@@ -35,6 +37,8 @@ string Board::coordToString(Coord coord)
 	string result = "";
 	result += coord.x + 'a'; // get the letter
 	result += coord.y + 1; // add 1 so it wouldnt be an index
+
+	return result;
 }
 
 Coord Board::stringToCoord(string location)
@@ -158,7 +162,7 @@ bool Board::checkForChecks() const
 			// and the currents piece color is the opposite side color
 			// and the current piece is aiming at the king then there is a check
 			current = getPieceUsingCoord(Coord(i, j));
-			if (current && current->getColor() == whiteTurn && checkCoordInCoords(current->getAttackedSquares(this), kingsLocation))
+			if (current && current->getColor() == whiteTurn && checkCoordInCoords(current->getAttackedSquares(this, Coord(i, j)), kingsLocation))
 			{
 				return true;
 			}
@@ -192,4 +196,13 @@ string Board::getKingsLocation() const
 bool Board::isEmpty(Coord coord) const
 {
 	return board[coord.y][coord.x]; // this will check if this specific coord does not equal nullptr
+}
+
+bool Board::inBoundries(Coord coord)
+{
+	if (coord.x >= 0 && coord.y >= 0 && coord.x < CHESSBOARD_SIZE && coord.y < CHESSBOARD_SIZE)
+	{
+		return true;
+	}
+	return false;
 }

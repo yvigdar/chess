@@ -49,6 +49,16 @@ public:
 	* @return returns the turn */
 	bool getWhiteTurn() const;
 
+	/* *This function checks a square is empty
+	* @param coord: the coord we wanna check
+	* @return returns true or false depending on if the square is empty or not*/
+	bool isEmpty(Coord coord) const;
+
+	/* *This function checks if the given coord is in the chessboard boundries
+	* @param coord: the coord you wanna check
+	* @return returns true if its in the chessboard boundries*/
+	static bool inBoundries(Coord coord);
+
 private:
 	// checks if its whitesTurn
 	bool whiteTurn;
@@ -72,8 +82,4 @@ private:
 	* @return returns the string that the king is on*/
 	string getKingsLocation() const;
 
-	/* *This function checks a square is empty
-	* @param coord: the coord we wanna check
-	* @return returns true or false depending on if the square is empty or not*/
-	bool isEmpty(Coord coord) const;
 };

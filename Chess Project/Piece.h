@@ -42,4 +42,12 @@ public:
 protected:
 	bool color;
 	string type;
+
+	/* *This function will try to go in a single direction until its not legal anymore(this helps develop the bishop, rook and queen)
+	* @param board: the board that we want to check
+	* @param location: the initial location of the piece
+	* @param available moves: this will add to the vector
+	* @param x: the amount we want to go up on the x scale
+	* @param y: the amount we want to go up on the y scale*/
+	void getDirection(const Board* board, Coord location, std::vector<std::string>& availableMoves, int x, int y) const;
 };
