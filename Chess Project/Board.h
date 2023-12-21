@@ -16,9 +16,12 @@ class Board
 {
 public:
 	Board();
+	~Board();
 
 	/* *This function turns the board into a string for the front-end*/
 	string boardToString() const;
+
+	/* *String to board */
 
 	/* *This function moves a piece from a coord to another coord
 	* @param fromCoord: the intial place of your coord

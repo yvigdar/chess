@@ -5,6 +5,9 @@
 class Pawn : public Piece
 {
 public:
+	// basic constructor
+	Pawn(bool _color, string _type) : Piece(_color, _type) {};
+
 	/* *This function calculates what are the available options for the selected piece to go.
 	* @param board: The board.
 	* @return A list of all the available moves.*/

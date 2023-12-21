@@ -12,7 +12,9 @@ class Board;
 class Piece
 {
 public:
-	
+	// basic constructor
+	Piece(bool _color, string _type) : color(_color), type(_type) {};
+
 	/* *This function calculates what are the available options for the selected piece to go.
 	* @param board: The board.
 	* @param location: The location of the coord in the board

@@ -6,6 +6,26 @@ Board::Board()
 	initializeBoard();
 }
 
+Board::~Board()
+{
+	int i = 0;
+	int j = 0;
+
+	// loop through the board
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; i++)
+		{
+			// check if the square isnt empty
+			if (!isEmpty(Coord(i, j)))
+			{
+				// deallocate the memory
+				delete getPieceUsingCoord(Coord(i, j));
+			}
+		}
+	}
+}
+
 string Board::boardToString() const
 {
 	string result = "";
@@ -19,7 +39,7 @@ string Board::boardToString() const
 		for (j = 0; j < CHESSBOARD_SIZE; i++)
 		{
 			current = getPieceUsingCoord(Coord(i, j));
-			result += current->getType()[0]; // first letter of the name
+			result += current->getType()[0]; // first letter of the type
 
 			result += " ";
 		}
