@@ -1,5 +1,11 @@
 #include "Board.h"
 
+Board::Board()
+{
+	whiteTurn = true;
+	initializeBoard();
+}
+
 string Board::boardToString() const
 {
 	string result = "";
@@ -13,16 +19,7 @@ string Board::boardToString() const
 		for (j = 0; j < CHESSBOARD_SIZE; i++)
 		{
 			current = getPieceUsingCoord(Coord(i, j));
-			// if the piece type is a knight we want to type n
-			// otherwise we just type the first letter
-			if (current->getType() != "knight")
-			{
-				result += current->getType()[0];
-			}
-			else
-			{
-				result += "n";
-			}
+			result += current->getType()[0]; // first letter of the name
 
 			result += " ";
 		}
@@ -108,8 +105,26 @@ bool Board::getWhiteTurn() const
 int Board::movePiece(string fromCoord, string toCoord)
 {
 	Piece* current = getPieceUsingString(fromCoord);
-	if (current)
+	Piece* check;
+
+	if (current && current->getColor() != whiteTurn)
 	{
+		// if the destination is out of boundries
+		if (!inBoundries(stringToCoord(toCoord)))
+		{
+			return 5; // out of boundries
+		}
+		if (fromCoord == toCoord)
+		{
+			return 7; // same source and dest
+		}
+
+		check = getPieceUsingString(toCoord);
+		if (check && check->getColor() != whiteTurn)
+		{
+			// destination already has a piece of our color
+			return 3;
+		}
 		// check if the move the player chosen is an available move
 		if (checkCoordInCoords(current->getAvailableMoves(this, stringToCoord(fromCoord)), toCoord))
 		{
@@ -129,8 +144,9 @@ int Board::movePiece(string fromCoord, string toCoord)
 				// return to the previous board
 				board[_fromCoord.y][_fromCoord.x] = current;
 				board[_toCoord.y][_toCoord.x] = save;
-				std::cerr << " nice error bro" << std::endl;
-				return 0;
+
+				// makes a check
+				return 4;
 			}
 			else if(save)
 			{
@@ -141,16 +157,21 @@ int Board::movePiece(string fromCoord, string toCoord)
 		}
 		else
 		{
-			std::cerr << "nice" << std::endl;
-			return 0;
+			return 6; // illegal move
 		}
 	}
 	else
 	{
-		std::cerr << "cant get the selected cell" << std::endl;
-		return 0;
+		return 2; // no piece found
 	}
 	whiteTurn = !whiteTurn; // change the turn
+	
+	// checks if we checked the enemy players king
+	if (checkForChecks())
+	{
+		return 1;
+	}
+
 	return 0;
 }
 

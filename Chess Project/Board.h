@@ -15,9 +15,16 @@ class Piece;
 class Board
 {
 public:
+	Board();
 
 	/* *This function turns the board into a string for the front-end*/
 	string boardToString() const;
+
+	/* *This function moves a piece from a coord to another coord
+	* @param fromCoord: the intial place of your coord
+	* @param toCoord: the spot that you want to move your piece to
+	* @return returns an error code or 0 if it works*/
+	int movePiece(string fromCoord, string toCoord);
 
 	/* *This function converts a coord to a string
 	* @param coord: the coord you want to convert
@@ -67,12 +74,6 @@ private:
 
 	/* This function starts up the board with all the pieces in the correct spot*/
 	void initializeBoard();
-
-	/* *This function moves a piece from a coord to another coord
-	* @param fromCoord: the intial place of your coord
-	* @param toCoord: the spot that you want to move your piece to
-	* @return returns an error code or 0 if it works*/
-	int movePiece(string fromCoord, string toCoord);
 
 	/* *This function checks if the opponents pieces have a check on ours
 	* @return returns true if there are checks*/

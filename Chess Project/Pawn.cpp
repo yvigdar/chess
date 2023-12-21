@@ -6,12 +6,13 @@ std::vector<std::string> Pawn::getAvailableMoves(const Board* board, Coord locat
     std::vector<std::string> attackedSquares;
 
     // checks in which direction the pawn should be moving
+    int startingRow = getColor() ? 1 : 6;
     Coord doubleJump = getColor() ? Coord(location.x, location.y + 2) : Coord(location.x, location.y - 2);
     Coord jump = getColor() ? Coord(location.x, location.y + 1) : Coord(location.x, location.y - 1);
 
     // if its the pawns first move and that spot is empty and its not outside the map he can move 2 forward(forward is dependant on if he is
     // black or white)
-    if (board->isEmpty(jump) && board->isEmpty(doubleJump) && Board::inBoundries(jump))
+    if (startingRow == location.y && board->isEmpty(jump) && board->isEmpty(doubleJump) && Board::inBoundries(jump))
     {
         availableMoves.push_back(Board::coordToString(doubleJump));
     }
