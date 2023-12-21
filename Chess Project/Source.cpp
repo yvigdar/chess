@@ -3,7 +3,7 @@ This file servers as an example of how to use Pipe.h file.
 It is recommended to use the following code in your project,
 in order to read and write information from and to the Backend
 */
-
+#define _CRT_SECURE_NO_WARNINGS
 #include "Board.h"
 #include "Pipe.h"
 #include <iostream>
@@ -21,7 +21,6 @@ void main()
 
 	srand(time_t(NULL));
 
-	//construct board
 
 	Pipe p;
 	bool isConnect = p.connect();
@@ -51,23 +50,29 @@ void main()
 	// msgToGraphics should contain the board string accord the protocol
 	// YOUR CODE
 
-	strcpy_s(msgToGraphics, "rnbkqbnrpppppppp################################PPPPPPPPRNBKQBNR1"); // just example...
+	strcpy_s(msgToGraphics, "rnbkqbnrpppppppp################################PPPPPPPPRNBKQBNR0"); // just example...
 
-	//init board
 
 	p.sendMessageToGraphics(msgToGraphics);   // send the board string
 
 	// get message from graphics
 	string msgFromGraphics = p.getMessageFromGraphics();
-
+	string from = "";
+	string to = "";
+	Board* board = new Board();
+	int retVal = 0;
+	char msg[12] = {0};
+	//board->
 	while (msgFromGraphics != "quit")
 	{
 		// should handle the string the sent from graphics
 		// according the protocol. Ex: e2e4           (move e2 to e4)
-
-		//msg = board->MovePiece(stringToCoord(msgFromGraphics[0] + msgFromGraphics[1]), stringToCoord(msgFromGraphics[2] + msgFromGraphics[3]));
+		from = msgFromGraphics[0] + msgFromGraphics[1];
+		to = msgFromGraphics[2] + msgFromGraphics[3];
+		retVal = board->movePiece(from, to);
 		// YOUR CODE
-		strcpy_s(msgToGraphics, "YOUR CODE"); // msgToGraphics should contain the result of the operation
+		sprintf(msg, "%d", retVal);
+		strcpy_s(msgToGraphics, msg); // msgToGraphics should contain the result of the operation
 
 		/******* JUST FOR EREZ DEBUGGING ******/
 		int r = rand() % 10; // just for debugging......
@@ -83,6 +88,6 @@ void main()
 		msgFromGraphics = p.getMessageFromGraphics();
 
 	}
-
+	delete board;
 	p.close();
 }
