@@ -96,8 +96,43 @@ Piece* Board::getPieceUsingString(string coord) const
 	return getPieceUsingCoord(stringToCoord(coord));
 }
 
+bool Board::getWhiteTurn() const
+{
+	return whiteTurn;
+}
+
 int Board::movePiece(string fromCoord, string toCoord)
 {
+	Piece* current = getPieceUsingString(fromCoord);
+	if (current)
+	{
+		// check if the move the player chosen is an available move
+		if (checkCoordInCoords(current->getAvailableMoves(this, stringToCoord(fromCoord)), toCoord))
+		{
+			Coord _toCoord = stringToCoord(toCoord);
+			Coord _fromCoord = stringToCoord(fromCoord);
+			Piece* save = board[_toCoord.y][_toCoord.x];
+			board[_fromCoord.y][_fromCoord.x] = 0;
+			board[_toCoord.y][_toCoord.x] = current;
+			if (checkForChecks())
+			{
+				board[_fromCoord.y][_fromCoord.x] = current;
+				board[_toCoord.y][_toCoord.x] = save;
+				std::cerr << " nice error bro" << std::endl;
+				return 0;
+			}
+		}
+		else
+		{
+			std::cerr << "nice" << std::endl;
+			return 0;
+		}
+	}
+	else
+	{
+		std::cerr << "cant get the selected cell" << std::endl;
+		return 0;
+	}
 	whiteTurn = !whiteTurn; // change the turn
 	return 0;
 }
@@ -112,7 +147,6 @@ bool Board::checkForChecks() const
 	{
 		return false;
 	}
-
 
 	Piece* current = nullptr;
 	// loop through the board
@@ -138,6 +172,7 @@ string Board::getKingsLocation() const
 	int i = 0;
 	int j = 0;
 	Piece* currentPiece = nullptr;
+	// loop through the chessboard
 	for (i = 0; i < CHESSBOARD_SIZE; i++)
 	{
 		for (j = 0; j < CHESSBOARD_SIZE; j++)

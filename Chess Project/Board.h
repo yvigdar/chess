@@ -35,15 +35,6 @@ public:
 	* @returns true if the bool is there false if it isnt*/
 	static bool checkCoordInCoords(const std::vector<std::string>& coords, std::string coord);
 
-private:
-	// checks if its whitesTurn
-	bool whiteTurn;
-	// The board itself
-	Piece* board[CHESSBOARD_SIZE][CHESSBOARD_SIZE];
-
-	/* This function starts up the board with all the pieces in the correct spot*/
-	void initializeBoard();
-
 	/* *This function gets a piece using a specific coord
 	* @param coord: the coord that you want to get
 	* @return returns the piece that is on that square or null if empty*/
@@ -53,6 +44,19 @@ private:
 	* @param coord: the coord that you want to get
 	* @return returns the piece that is on that square or null if empty*/
 	Piece* getPieceUsingString(string coord) const;
+
+	/* This function returns a whiteTurn
+	* @return returns the turn */
+	bool getWhiteTurn() const;
+
+private:
+	// checks if its whitesTurn
+	bool whiteTurn;
+	// The board itself
+	Piece* board[CHESSBOARD_SIZE][CHESSBOARD_SIZE];
+
+	/* This function starts up the board with all the pieces in the correct spot*/
+	void initializeBoard();
 
 	/* *This function moves a piece from a coord to another coord
 	* @param fromCoord: the intial place of your coord

@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include "Board.h"
+#include "Coord.h"
 
 using std::string;
 
@@ -14,17 +15,17 @@ public:
 	
 	/* *This function calculates what are the available options for the selected piece to go.
 	* @param board: The board.
+	* @param location: The location of the coord in the board
 	* @return A list of all the available moves.
 	*/
-
-	virtual std::vector<std::string> getAvailableMoves(const Board* board) const = 0;
+	virtual std::vector<std::string> getAvailableMoves(const Board* board, Coord location) const = 0;
 
 
 	/* *This function checks where the squares are attacking
 	* @param 
 	* @return A list of all attacked squares
 	*/
-	virtual std::vector<std::string> getAttackedSquares(const Board* board) const;
+	virtual std::vector<std::string> getAttackedSquares(const Board* board, Coord location) const;
 
 
 	/* *This function gives you the color of the piece.
