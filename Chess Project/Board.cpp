@@ -1,0 +1,160 @@
+#include "Board.h"
+
+string Board::boardToString() const
+{
+	string result = "";
+	Piece* current = nullptr;
+	int i = 0;
+	int j = 0;
+	
+	// loop through the board
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; i++)
+		{
+			current = getPieceUsingCoord(Coord(i, j));
+			// if the piece type is a knight we want to type n
+			// otherwise we just type the first letter
+			if (current->getType() != "knight")
+			{
+				result += current->getType()[0];
+			}
+			else
+			{
+				result += "n";
+			}
+
+			result += " ";
+		}
+		result += "\n";
+	}
+}
+
+string Board::coordToString(Coord coord)
+{
+	string result = "";
+	result += coord.x + 'a'; // get the letter
+	result += coord.y + 1; // add 1 so it wouldnt be an index
+}
+
+Coord Board::stringToCoord(string location)
+{
+	int x = location[0];
+	int y = location[1];
+
+	if (std::isalpha(x)) // check if the user inputed a letter
+	{
+		x = std::tolower(x); // make sure the letter is lowercase
+		x -= 'a'; // change the string to int
+
+		y--; // change the y from a number to an index
+
+		// return the final coord
+		return Coord(x, y);
+	}
+	else
+	{
+		return Coord();
+	}
+}
+
+bool Board::checkCoordInCoords(const std::vector<std::string>& coords, std::string coord)
+{
+	if (std::find(coords.begin(), coords.end(), coord) != coords.end()) // checks if it found the coord
+	{
+		return true; // if it has return true
+	}
+	return false; // if not return false
+}
+
+void Board::initializeBoard()
+{
+	int i = 0;
+	int j = 0;
+	// loop through the board
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; i++)
+		{
+			board[i][j] = nullptr;
+		}
+	}
+}
+
+Piece* Board::getPieceUsingCoord(Coord coord) const
+{
+	if (isEmpty(coord))
+	{
+		return nullptr;
+	}
+	
+	return board[coord.y][coord.x];
+}
+
+Piece* Board::getPieceUsingString(string coord) const
+{
+	return getPieceUsingCoord(stringToCoord(coord));
+}
+
+int Board::movePiece(string fromCoord, string toCoord)
+{
+	whiteTurn = !whiteTurn; // change the turn
+	return 0;
+}
+
+bool Board::checkForChecks() const
+{
+	int i = 0;
+	int j = 0;
+	string kingsLocation = getKingsLocation();
+	// check if the king is on the screen (the king will not be on the screen while debugging)
+	if (kingsLocation == "")
+	{
+		return false;
+	}
+
+
+	Piece* current = nullptr;
+	// loop through the board
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; j++)
+		{
+			// if the square is not empty
+			// and the currents piece color is the opposite side color
+			// and the current piece is aiming at the king then there is a check
+			current = getPieceUsingCoord(Coord(i, j));
+			if (current && current->getColor() == whiteTurn && checkCoordInCoords(current->getAttackedSquares(this), kingsLocation))
+			{
+				return true;
+			}
+		}
+	}
+	return false; // if no piece is aiming at the 
+}
+
+string Board::getKingsLocation() const
+{
+	int i = 0;
+	int j = 0;
+	Piece* currentPiece = nullptr;
+	for (i = 0; i < CHESSBOARD_SIZE; i++)
+	{
+		for (j = 0; j < CHESSBOARD_SIZE; j++)
+		{
+			currentPiece = getPieceUsingCoord(Coord(i, j));// get the piece using the current coord
+
+			// checks if the piece is the king and is the same color as the persons turn
+			if (currentPiece->getType() == "king" && currentPiece->getColor() == !whiteTurn)
+			{
+				return coordToString(Coord(i, j)); // convert the coord to a string
+			}
+		}
+	}
+	return "";
+}
+
+bool Board::isEmpty(Coord coord) const
+{
+	return board[coord.y][coord.x]; // this will check if this specific coord does not equal nullptr
+}
