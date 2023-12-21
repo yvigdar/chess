@@ -13,7 +13,4 @@ public:
 	// the pawn will override this function because the squares he attacks are different then the squares
 	// that he can move to
 	virtual std::vector<std::string> getAttackedSquares(const Board* board, Coord location) const;
-
-private:
-	bool first;
 };

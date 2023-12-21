@@ -11,7 +11,7 @@ std::vector<std::string> Pawn::getAvailableMoves(const Board* board, Coord locat
 
     // if its the pawns first move and that spot is empty and its not outside the map he can move 2 forward(forward is dependant on if he is
     // black or white)
-    if (first && board->isEmpty(doubleJump) && Board::inBoundries(jump))
+    if (board->isEmpty(jump) && board->isEmpty(doubleJump) && Board::inBoundries(jump))
     {
         availableMoves.push_back(Board::coordToString(doubleJump));
     }
@@ -22,6 +22,8 @@ std::vector<std::string> Pawn::getAvailableMoves(const Board* board, Coord locat
         availableMoves.push_back(Board::coordToString(jump));
     }
 
+
+    attackedSquares = getAttackedSquares(board, location);
     // the pawn can also move to its attacked squares
     // adds the entire attacked squares vector to this one
     availableMoves.insert(availableMoves.end(), attackedSquares.begin(), attackedSquares.end());

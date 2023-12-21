@@ -115,15 +115,28 @@ int Board::movePiece(string fromCoord, string toCoord)
 		{
 			Coord _toCoord = stringToCoord(toCoord);
 			Coord _fromCoord = stringToCoord(fromCoord);
+
+			// save the piece that we are about to eat
 			Piece* save = board[_toCoord.y][_toCoord.x];
+
+			// try to move the piece
 			board[_fromCoord.y][_fromCoord.x] = 0;
 			board[_toCoord.y][_toCoord.x] = current;
+
+			// check if there are any checks on the king
 			if (checkForChecks())
 			{
+				// return to the previous board
 				board[_fromCoord.y][_fromCoord.x] = current;
 				board[_toCoord.y][_toCoord.x] = save;
 				std::cerr << " nice error bro" << std::endl;
 				return 0;
+			}
+			else if(save)
+			{
+				// if save doesnt equal null
+				// deallocate save
+				delete save;
 			}
 		}
 		else
