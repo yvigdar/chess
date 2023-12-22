@@ -17,8 +17,6 @@ using std::string;
 void main()
 {
 
-
-
 	srand(time_t(NULL));
 
 
