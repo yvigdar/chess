@@ -16,6 +16,16 @@ string Piece::getType() const
     return type;
 }
 
+bool Piece::getHasMoved() const
+{
+	return hasMoved;
+}
+
+void Piece::moved()
+{
+	hasMoved = true;
+}
+
 void Piece::getDirection(const Board* board, Coord location, std::vector<std::string>& availableMoves, int x, int y) const
 {
 	Piece* current = nullptr;

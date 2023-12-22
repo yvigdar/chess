@@ -3,6 +3,7 @@
 #define CHESSBOARD_SIZE 8
 
 #include <iostream>
+#include <set>
 #include <vector>
 #include "Coord.h"
 #include "Piece.h"
@@ -88,6 +89,17 @@ private:
 	/* *This function checks if the opponents pieces have a check on ours
 	* @return returns true if there are checks*/
 	bool checkForChecks() const;
+
+
+	/* Checks for checkmates on the king
+	* @returns true if there are checkmates*/
+	bool checkCheckmates() const;
+
+
+	/* This function checks if the given coords are attacked
+	* @param vector string: the list of coords that you want
+	* @return returns true if all the coords are attacked*/
+	bool isAttacked(std::vector<std::string>& coords) const;
 
 	/* *Gets the current players' king location
 	* @return returns the string that the king is on*/

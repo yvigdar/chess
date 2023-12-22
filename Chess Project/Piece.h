@@ -13,7 +13,7 @@ class Piece
 {
 public:
 	// basic constructor
-	Piece(bool _color, string _type) : color(_color), type(_type) {};
+	Piece(bool _color, string _type) : color(_color), type(_type), hasMoved(false) {};
 
 	/* *This function calculates what are the available options for the selected piece to go.
 	* @param board: The board.
@@ -40,10 +40,17 @@ public:
 	*/
 	string getType() const;
 
+	/* This function gives you the hasMoved variable
+	* @return hasMoved variable*/
+	bool getHasMoved() const;
+
+	/* This function sets the hasMoved variable to true*/
+	void moved();
 
 protected:
 	bool color;
 	string type;
+	bool hasMoved; // can be used to check for castling
 
 	/* *This function will try to go in a single direction until its not legal anymore(this helps develop the bishop, rook and queen)
 	* @param board: the board that we want to check
