@@ -41,7 +41,7 @@ bool Knight::checkSquare(const Board* board, Coord location) const
 
 	Piece* currentPiece = board->getPieceUsingCoord(location);
 	// checks if there is a piece in the square and if its a different color
-	if (currentPiece->getColor() == board->getWhiteTurn())
+	if (currentPiece->getColor() != color)
 	{
 		return true;
 	}

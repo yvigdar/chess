@@ -28,7 +28,7 @@ public:
 
 	/* *Takes a string and modifies the board accordingly
 	* @param str the string you want to convert to a board*/
-	void stringToBoard(string str);
+	void stringToBoard(string str1);
 
 	/* *This function moves a piece from a coord to another coord
 	* @param fromCoord: the intial place of your coord

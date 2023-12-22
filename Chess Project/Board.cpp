@@ -29,14 +29,20 @@ string Board::boardToString() const
 	{
 		for (j = 0; j < CHESSBOARD_SIZE; j++)
 		{
-			current = getPieceUsingCoord(Coord(i, j));
-			result += current->getType()[0]; // first letter of the type
+			current = getPieceUsingCoord(Coord(j, i));
 
-			result += " ";
+			if (current) // if current is not empty
+			{
+				result += current->getType()[0]; // first letter of the type
+			}
+			else
+			{
+				result += "#";
+			}
+			
 		}
-		result += "\n";
 	}
-
+	result += whiteTurn ? "0" : "1"; // add the turn
 	return result;
 }
 
@@ -60,46 +66,52 @@ void Board::deallocateBoard()
 	}
 }
 
-void Board::stringToBoard(string str)
+void Board::stringToBoard(string str1)
 {
+	int index;
+	char lowerLetter;
+	char letter;
+	bool color;
+	
+
 	int i = 0;
 	int j = 0;
-	bool color = false;
-	string letter = "";
 	// loop through the board
 	for (i = 0; i < CHESSBOARD_SIZE; i++)
 	{
 		for (j = 0; j < CHESSBOARD_SIZE; j++)
 		{
-			// if the current char doesnt exist(string has ended)
-			if (!str[i + j])
+			index = i * CHESSBOARD_SIZE + j;
+			if (index >= str1.length())
 			{
-				return; // stop the loop
+				return; // stop the function if you run out of chars before the loop ended
 			}
-			
-			color = !islower(str[i + j]);
-			letter = str[i + j];
+
+			letter = str1[index];
+			color = islower(str1[i * CHESSBOARD_SIZE + j]);
+
 			// otherwise find the type
 			// and make sure its white or black depending on the case
-			switch (tolower(str[i + j]))
+			lowerLetter = tolower(str1[i * CHESSBOARD_SIZE + j]);
+			switch (lowerLetter)
 			{
 			case 'r':
-				board[j][i] = new Rook(color, letter);
+				board[i][j] = new Rook(color, std::string("") + letter); // convert the char to a string
 				break;
 			case 'n':
-				board[j][i] = new Knight(color, letter);
+				board[i][j] = new Knight(color, std::string("") + letter);
 				break;
 			case 'b':
-				board[j][i] = new Bishop(color, letter);
+				board[i][j] = new Bishop(color, std::string("") + letter);
 				break;
 			case 'p':
-				board[j][i] = new Pawn(color, letter);
+				board[i][j] = new Pawn(color, std::string("") + letter);
 				break;
 			case 'q':
-				board[j][i] = new Queen(color, letter);
+				board[i][j] = new Queen(color, std::string("") + letter);
 				break;
 			case 'k':
-				board[j][i] = new King(color, letter);
+				board[i][j] = new King(color, std::string("") + letter);
 				break;
 			}
 		}
@@ -110,30 +122,33 @@ string Board::coordToString(Coord coord)
 {
 	string result = "";
 	result += coord.x + 'a'; // get the letter
-	result += coord.y + 1; // add 1 so it wouldnt be an index
+	result += '1' + (CHESSBOARD_SIZE - coord.y - 1); // convert from the top left to the bottom left
 
 	return result;
 }
 
 Coord Board::stringToCoord(string location)
 {
-	int x = location[0];
-	int y = location[1];
-
-	if (std::isalpha(x)) // check if the user inputed a letter
+	if (location.length() != 2)
 	{
-		x = std::tolower(x); // make sure the letter is lowercase
-		x -= 'a'; // change the string to int
-
-		y--; // change the y from a number to an index
-
-		// return the final coord
-		return Coord(x, y);
+		return Coord(); // invalid coord
 	}
-	else
+
+	char x = tolower(location[0]); // make sure the letter in lower
+	char y = location[1];
+
+	if (isalpha(x) && isdigit(y)) // make sure the coord is valid
 	{
-		return Coord();
+		int x1 = x - 'a'; // convert the char to an index
+		int y1 = y - '1'; // Convert the digit to an index
+
+		// calculate the position from the top left
+		// because chess coords work from the bottom left
+		y1 = CHESSBOARD_SIZE - 1 - y1;
+		return Coord(x1, y1);
 	}
+
+	return Coord(); // invalid coord
 }
 
 bool Board::checkCoordInCoords(const std::vector<std::string>& coords, std::string coord)
@@ -212,7 +227,7 @@ int Board::movePiece(string fromCoord, string toCoord)
 			Piece* save = board[_toCoord.y][_toCoord.x];
 
 			// try to move the piece
-			board[_fromCoord.y][_fromCoord.x] = 0;
+			board[_fromCoord.y][_fromCoord.x] = nullptr;
 			board[_toCoord.y][_toCoord.x] = current;
 
 			// check if there are any checks on the king
@@ -295,7 +310,7 @@ string Board::getKingsLocation() const
 			currentPiece = getPieceUsingCoord(Coord(i, j));// get the piece using the current coord
 
 			// checks if the piece is the king and is the same color as the persons turn
-			if (currentPiece->getType() == "king" && currentPiece->getColor() == !whiteTurn)
+			if (currentPiece && (currentPiece->getType() == "k" || currentPiece->getType() == "K") && currentPiece->getColor() == !whiteTurn)
 			{
 				return coordToString(Coord(i, j)); // convert the coord to a string
 			}
@@ -306,7 +321,7 @@ string Board::getKingsLocation() const
 
 bool Board::isEmpty(Coord coord) const
 {
-	return board[coord.y][coord.x]; // this will check if this specific coord does not equal nullptr
+	return board[coord.y][coord.x] == nullptr; // this will check if this specific coord does not equal nullptr
 }
 
 bool Board::inBoundries(Coord coord)

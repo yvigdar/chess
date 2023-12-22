@@ -30,7 +30,7 @@ void Piece::getDirection(const Board* board, Coord location, std::vector<std::st
 		{
 			// if the piece is an enemy piece we add it to the available
 			// moves and we break
-			if (current->getColor() == board->getWhiteTurn())
+			if (current->getColor() != color)
 			{
 				availableMoves.push_back(Board::coordToString(location));
 			}

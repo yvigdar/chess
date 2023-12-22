@@ -45,7 +45,7 @@ std::vector<std::string> Pawn::getAttackedSquares(const Board* board, Coord loca
     {
         newCoord = Coord(location.x + cur, location.y + colorMultiplier);
         // checks if the new coord is on the board and if its not empty
-        if (!board->isEmpty(newCoord) && board->getPieceUsingCoord(newCoord)->getColor() == board->getWhiteTurn() && Board::inBoundries(location))
+        if (!board->isEmpty(newCoord) && board->getPieceUsingCoord(newCoord)->getColor() != color && Board::inBoundries(location))
         {
             // add it to the attack squares
             attackSquares.push_back(Board::coordToString(newCoord));

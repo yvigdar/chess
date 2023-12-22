@@ -17,10 +17,11 @@ std::vector<std::string> King::getAvailableMoves(const Board* board, Coord locat
 		Coord newCoord = Coord(location.x + dir.first, location.y + dir.second);
 		
 		// if the square is in the screen limits and is empty or has an enemy piece on it you will be able to get it
-		if (Board::inBoundries(newCoord) && (board->isEmpty(newCoord) || board->getPieceUsingCoord(newCoord)->getColor() == board->getWhiteTurn()))
+		if (Board::inBoundries(newCoord) && (board->isEmpty(newCoord) || board->getPieceUsingCoord(newCoord)->getColor() != color))
 		{
 			availableMoves.push_back(Board::coordToString(newCoord));
 		}
 	}
 	
+	return availableMoves;
 }
