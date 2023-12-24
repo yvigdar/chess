@@ -197,7 +197,8 @@ bool Board::getWhiteTurn() const
 int Board::movePiece(string fromCoord, string toCoord)
 {
 	Piece* current = getPieceUsingString(fromCoord);
-	Piece* check;
+	Piece* checkPiece;
+	Piece* checkColor;
 
 	if (current && current->getColor() != whiteTurn)
 	{
@@ -211,8 +212,8 @@ int Board::movePiece(string fromCoord, string toCoord)
 			return 7; // same source and dest
 		}
 
-		check = getPieceUsingString(toCoord);
-		if (check && check->getColor() != whiteTurn)
+		checkColor = getPieceUsingString(toCoord);
+		if (checkColor && checkColor->getColor() != whiteTurn)
 		{
 			// destination already has a piece of our color
 			return 3;
@@ -250,7 +251,19 @@ int Board::movePiece(string fromCoord, string toCoord)
 		// check if the current is the king: we check this for castles and checks if the king still hasnt moved
 		else if ((current->getType() == "k" || current->getType() == "K") && !current->getHasMoved())
 		{
-			
+			std::vector<std::string> checkSpots;
+			if (toCoord == "g8")
+			{
+				checkPiece = getPieceUsingString("h8");
+				if (checkPiece && checkPiece->getType() == "r" && !checkPiece->getHasMoved())
+				{
+					checkSpots.push_back("e8");
+					checkSpots.push_back("f8");
+					checkSpots.push_back("g8");
+					checkSpots.push_back("h8");
+
+				}
+			}
 		}
 		else
 		{
@@ -327,7 +340,7 @@ bool Board::checkCheckmates() const
 		{
 			originalSquare = Coord(i, j);
 			current = getPieceUsingCoord(originalSquare);
-			if (current->getColor() == whiteTurn)
+			if (!current || current && current->getColor() == whiteTurn)
 			{
 				continue;
 			}
