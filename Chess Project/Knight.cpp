@@ -33,21 +33,19 @@ bool Knight::checkSquare(const Board* board, Coord location) const
 	}
 
 
+	Piece* currentPiece = board->getPieceUsingCoord(location);
 	// if the target square is empty return true
-	if (board->isEmpty(location))
+	if (!currentPiece)
 	{
 		return true;
 	}
 
-	Piece* currentPiece = board->getPieceUsingCoord(location);
 	// checks if there is a piece in the square and if its a different color
 	if (currentPiece->getColor() != color)
 	{
 		return true;
 	}
-	else
-	{
-		return false;
-	}
+	
+	return false;
 }
 

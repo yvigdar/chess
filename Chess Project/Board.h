@@ -92,8 +92,9 @@ private:
 
 
 	/* Checks for checkmates on the king
-	* @returns true if there are checkmates*/
-	bool checkCheckmates() const;
+	* @returns true if there are checkmates
+	* Side Note: this cant be a const because it changes the board temporarly*/
+	bool checkCheckmates();
 
 
 	/* This function checks if the given coords are attacked

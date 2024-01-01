@@ -72,7 +72,7 @@ void Board::stringToBoard(string str1)
 	char lowerLetter;
 	char letter;
 	bool color;
-	
+
 
 	int i = 0;
 	int j = 0;
@@ -248,23 +248,6 @@ int Board::movePiece(string fromCoord, string toCoord)
 				delete save;
 			}
 		}
-		// check if the current is the king: we check this for castles and checks if the king still hasnt moved
-		else if ((current->getType() == "k" || current->getType() == "K") && !current->getHasMoved())
-		{
-			std::vector<std::string> checkSpots;
-			if (toCoord == "g8")
-			{
-				checkPiece = getPieceUsingString("h8");
-				if (checkPiece && checkPiece->getType() == "r" && !checkPiece->getHasMoved())
-				{
-					checkSpots.push_back("e8");
-					checkSpots.push_back("f8");
-					checkSpots.push_back("g8");
-					checkSpots.push_back("h8");
-
-				}
-			}
-		}
 		else
 		{
 			return 6; // illegal move
@@ -281,7 +264,8 @@ int Board::movePiece(string fromCoord, string toCoord)
 	// checks if we checked the enemy players king
 	if (checkForChecks())
 	{
-		if (checkCheckmates()) // checks if we checkmated the other player
+		// check for checkmates
+		if (checkCheckmates())
 		{
 			return 8;
 		}
@@ -309,11 +293,11 @@ bool Board::checkForChecks() const
 	return isAttacked(locationList);
 }
 
-bool Board::checkCheckmates() const
+bool Board::checkCheckmates()
 {
+	// get all the available moves for the king
 	string kingsLocation = getKingsLocation();
-	Coord c = stringToCoord(kingsLocation);
-	std::vector<std::string> list = board[c.y][c.x]->getAvailableMoves(this, c);
+	std::vector<std::string> list = getPieceUsingString(kingsLocation)->getAvailableMoves(this, stringToCoord(kingsLocation));
 	std::vector<std::string> moves;
 	Coord originalSquare;
 	Coord newSquare;
@@ -321,44 +305,43 @@ bool Board::checkCheckmates() const
 	Piece* temp = nullptr;
 	int i = 0, j = 0, k = 0;
 
-	Piece* boardCopy[CHESSBOARD_SIZE][CHESSBOARD_SIZE] = { 0 };
-	for (int i = 0; i < CHESSBOARD_SIZE; i++)
-	{
-		for (int j = 0; j < CHESSBOARD_SIZE; j++)
-		{
-			boardCopy[i][j] = board[i][j];
-		}
-	}
-	
+	// check if the king has any avaialable moves
 	if (!isAttacked(list))
 	{
 		return false;
 	}
+	// loop through the players available moves
 	for (i = 0; i < CHESSBOARD_SIZE; i++)
 	{
 		for (j = 0; j < CHESSBOARD_SIZE; j++)
 		{
 			originalSquare = Coord(i, j);
 			current = getPieceUsingCoord(originalSquare);
+			// check if the piece exists and it is the current players color
 			if (!current || current && current->getColor() == whiteTurn)
 			{
-				continue;
+				continue; // go to the next part in the loop
 			}
-			moves = current->getAvailableMoves(this, originalSquare);
+
+			moves = current->getAvailableMoves(this, originalSquare); // get the pieces' available move
+			// loop through all the available moves
 			for (k = 0; k < moves.size(); k++)
 			{
 				newSquare = stringToCoord(moves[k]);
 				temp = getPieceUsingCoord(newSquare);
-				boardCopy[newSquare.y][newSquare.x] = getPieceUsingCoord(originalSquare);
-				boardCopy[originalSquare.y][originalSquare.x] = nullptr;
+				board[newSquare.y][newSquare.x] = getPieceUsingCoord(originalSquare);
+				board[originalSquare.y][originalSquare.x] = nullptr;
+				// check that if you move any piece if a check will happen
 				if (!checkForChecks())
 				{
-					boardCopy[originalSquare.y][originalSquare.x] = getPieceUsingCoord(newSquare);
-					boardCopy[newSquare.y][newSquare.x] = temp;
+					// if there wont be a check we return the board to normal and return false
+					board[originalSquare.y][originalSquare.x] = getPieceUsingCoord(newSquare);
+					board[newSquare.y][newSquare.x] = temp;
 					return false;
 				}
-				boardCopy[originalSquare.y][originalSquare.x] = getPieceUsingCoord(newSquare);
-				boardCopy[newSquare.y][newSquare.x] = temp;
+				// return the board back to how it was
+				board[originalSquare.y][originalSquare.x] = getPieceUsingCoord(newSquare);
+				board[newSquare.y][newSquare.x] = temp;
 			}
 		}
 	}
